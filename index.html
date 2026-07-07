@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>White Rose Farewell</title>
+<style>
+  *, *::before, *::after {
+    margin: 0; padding: 0; box-sizing: border-box;
+  }
+
+  body {
+    overflow: hidden;
+    background: linear-gradient(to bottom, #0b1120, #111827, #1e293b);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+    font-family: Georgia, serif;
+  }
+
+  .star {
+    position: fixed;
+    color: #fff;
+    opacity: 0;
+    animation: twinkle 5s infinite ease-in-out;
+    pointer-events: none;
+    user-select: none;
+  }
+  @keyframes twinkle {
+    0%   { opacity: 0;   transform: scale(0.7) translateY(0); }
+    50%  { opacity: 0.75; transform: scale(1)   translateY(-6px); }
+    100% { opacity: 0;   transform: scale(0.7) translateY(-14px); }
+  }
+
+  .message {
+    position: fixed;
+    top: 25%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 90%;
+    max-width: 860px;
+    text-align: center;
+    color: #fff8dc;
+    line-height: 1.9;
+    z-index: 10;
+  }
+
+  .message p {
+    opacity: 0;
+    transform: translateY(18px);
+    animation: fadeUp 2s forwards;
+  }
+  .message p:nth-child(1) { animation-delay: 4s;  font-size: clamp(1rem, 2.5vw, 1.7rem); }
+  .message p:nth-child(2) { animation-delay: 6s;  font-size: clamp(0.95rem, 2.2vw, 1.55rem); color: #fde68a; }
+  .message p:nth-child(3) { animation-delay: 8s;  font-size: clamp(0.95rem, 2.2vw, 1.55rem); }
+  @keyframes fadeUp {
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .scene {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    padding-bottom: 0;
+  }
+
+  .bouquet-svg {
+    width: min(460px, 92vw);
+    height: auto;
+    display: block;
+    overflow: visible;
+  }
+
+  .stem-line {
+    stroke-dasharray: 243;
+    stroke-dashoffset: 200;
+    animation: stemGrow 1.8s forwards ease-out;
+  }
+  @keyframes stemGrow {
+    to { stroke-dashoffset: 0; }
+  }
+
+  .flower-head {
+    transform-box: fill-box;
+    transform-origin: center bottom;
+    transform: scale(0);
+    animation: bloom 1s forwards cubic-bezier(.34,1.56,.64,1);
+  }
+  @keyframes bloom {
+    to { transform: scale(1); }
+  }
+
+  .bouquet-wrap {
+    opacity: 0;
+    animation: appear 1.5s forwards;
+  }
+  @keyframes appear {
+    to { opacity: 1; }
+  }
+</style>
+</head>
+<body>
+
+<div id="stars"></div>
+
+<div class="message">
+  <p>You seem a little sad today, and that's okay.</p>
+  <p>I hope this little pot of white roses below brings a bit of warmth and a gentle smile to your day.</p>
+  <p>May brighter moments find you soon.🤍</p>
+</div>
+
+<div class="scene">
+  <!--
+    SVG coordinate system: viewBox="0 0 460 500"
+    Pot base sits at y=490. Stems rise from y=390 (pot top).
+    Flower heads sit at the TOP of each stem.
+  -->
+  <svg class="bouquet-svg" viewBox="0 0 460 500"
+       xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <!-- White rose bloom: center (0,0), built from layered teardrop petals -->
+      <g id="rose">
+        <!-- soft shadow base -->
+        <ellipse cx="0" cy="2" rx="30" ry="26" fill="#e9e2dc" opacity="0.35"/>
+
+        <!-- outer layer: 8 larger cupped petals -->
+        <g fill="#ffffff" stroke="#e7dcd6" stroke-width="1">
+          <path d="M0,-2 C-16,-14 -15,-34 0,-42 C15,-34 16,-14 0,-2 Z" transform="rotate(0)"/>
+          <path d="M0,-2 C-16,-14 -15,-34 0,-42 C15,-34 16,-14 0,-2 Z" transform="rotate(45)"/>
+          <path d="M0,-2 C-16,-14 -15,-34 0,-42 C15,-34 16,-14 0,-2 Z" transform="rotate(90)"/>
+          <path d="M0,-2 C-16,-14 -15,-34 0,-42 C15,-34 16,-14 0,-2 Z" transform="rotate(135)"/>
+          <path d="M0,-2 C-16,-14 -15,-34 0,-42 C15,-34 16,-14 0,-2 Z" transform="rotate(180)"/>
+          <path d="M0,-2 C-16,-14 -15,-34 0,-42 C15,-34 16,-14 0,-2 Z" transform="rotate(225)"/>
+          <path d="M0,-2 C-16,-14 -15,-34 0,-42 C15,-34 16,-14 0,-2 Z" transform="rotate(270)"/>
+          <path d="M0,-2 C-16,-14 -15,-34 0,-42 C15,-34 16,-14 0,-2 Z" transform="rotate(315)"/>
+        </g>
+
+        <!-- middle layer: 6 medium petals, offset rotation, faint cream -->
+        <g fill="#fdfaf6" stroke="#eee1de" stroke-width="1">
+          <path d="M0,-2 C-13,-12 -12,-29 0,-35 C12,-29 13,-12 0,-2 Z" transform="rotate(15)"/>
+          <path d="M0,-2 C-13,-12 -12,-29 0,-35 C12,-29 13,-12 0,-2 Z" transform="rotate(75)"/>
+          <path d="M0,-2 C-13,-12 -12,-29 0,-35 C12,-29 13,-12 0,-2 Z" transform="rotate(135)"/>
+          <path d="M0,-2 C-13,-12 -12,-29 0,-35 C12,-29 13,-12 0,-2 Z" transform="rotate(195)"/>
+          <path d="M0,-2 C-13,-12 -12,-29 0,-35 C12,-29 13,-12 0,-2 Z" transform="rotate(255)"/>
+          <path d="M0,-2 C-13,-12 -12,-29 0,-35 C12,-29 13,-12 0,-2 Z" transform="rotate(315)"/>
+        </g>
+
+        <!-- inner layer: 5 small petals, tighter, blush-white -->
+        <g fill="#fff5f6" stroke="#f3dee1" stroke-width="0.8">
+          <path d="M0,-1 C-9,-9 -8,-21 0,-25 C8,-21 9,-9 0,-1 Z" transform="rotate(10)"/>
+          <path d="M0,-1 C-9,-9 -8,-21 0,-25 C8,-21 9,-9 0,-1 Z" transform="rotate(82)"/>
+          <path d="M0,-1 C-9,-9 -8,-21 0,-25 C8,-21 9,-9 0,-1 Z" transform="rotate(154)"/>
+          <path d="M0,-1 C-9,-9 -8,-21 0,-25 C8,-21 9,-9 0,-1 Z" transform="rotate(226)"/>
+          <path d="M0,-1 C-9,-9 -8,-21 0,-25 C8,-21 9,-9 0,-1 Z" transform="rotate(298)"/>
+        </g>
+
+        <!-- center bud swirl -->
+        <g fill="#fffaf9" stroke="#f0d9dc" stroke-width="0.6">
+          <path d="M0,0 C-6,-6 -5,-14 0,-16 C5,-14 6,-6 0,0 Z" transform="rotate(20)"/>
+          <path d="M0,0 C-6,-6 -5,-14 0,-16 C5,-14 6,-6 0,0 Z" transform="rotate(150)"/>
+          <path d="M0,0 C-6,-6 -5,-14 0,-16 C5,-14 6,-6 0,0 Z" transform="rotate(280)"/>
+        </g>
+        <circle cx="0" cy="-4" r="3" fill="#fbeef0"/>
+      </g>
+    </defs>
+
+    <!-- ══ STEMS ══ -->
+    <line class="stem-line" style="animation-delay:.1s"
+      x1="100" y1="390" x2="100" y2="190"
+      stroke="#3fa34d" stroke-width="6" stroke-linecap="round"/>
+    <line class="stem-line" style="animation-delay:.2s"
+      x1="165" y1="390" x2="165" y2="160"
+      stroke="#3fa34d" stroke-width="6" stroke-linecap="round"/>
+    <line class="stem-line" style="animation-delay:.3s"
+      x1="230" y1="390" x2="230" y2="120"
+      stroke="#3fa34d" stroke-width="7" stroke-linecap="round"/>
+    <line class="stem-line" style="animation-delay:.2s"
+      x1="295" y1="390" x2="295" y2="160"
+      stroke="#3fa34d" stroke-width="6" stroke-linecap="round"/>
+    <line class="stem-line" style="animation-delay:.1s"
+      x1="360" y1="390" x2="360" y2="190"
+      stroke="#3fa34d" stroke-width="6" stroke-linecap="round"/>
+
+    <!-- Small leaves -->
+    <ellipse cx="88"  cy="290" rx="16" ry="8" fill="#3fa34d" transform="rotate(-40 88 290)"  opacity="0" style="animation:appear 1s .8s forwards"/>
+    <ellipse cx="178" cy="270" rx="16" ry="8" fill="#3fa34d" transform="rotate(-35 178 270)" opacity="0" style="animation:appear 1s .9s forwards"/>
+    <ellipse cx="280" cy="240" rx="16" ry="8" fill="#3fa34d" transform="rotate(35 280 240)"  opacity="0" style="animation:appear 1s .9s forwards"/>
+    <ellipse cx="372" cy="290" rx="16" ry="8" fill="#3fa34d" transform="rotate(40 372 290)"  opacity="0" style="animation:appear 1s .8s forwards"/>
+
+    <!-- ══ BOUQUET WRAPPER (cellophane/paper) ══ -->
+    <g class="bouquet-wrap" style="animation-delay:2.2s">
+      <polygon points="90,390 370,390 310,490 150,490"
+        fill="rgba(255,255,255,0.10)"
+        stroke="rgba(255,255,255,0.25)" stroke-width="1.5"/>
+      <polygon points="90,390 180,390 155,490 150,490"
+        fill="rgba(255,255,255,0.06)"/>
+    </g>
+
+    <!-- ══ POT ══ -->
+    <g class="bouquet-wrap" style="animation-delay:2s">
+      <path d="M150,490 Q150,500 160,500 L300,500 Q310,500 310,490 Z"
+        fill="#b45309"/>
+      <rect x="130" y="483" width="200" height="14" rx="6"
+        fill="#92400e"/>
+      <ellipse cx="175" cy="492" rx="18" ry="5" fill="rgba(255,255,255,0.12)"/>
+    </g>
+
+    <!-- ══ RIBBON ══ -->
+    <g class="bouquet-wrap" style="animation-delay:2.8s">
+      <text x="230" y="476" text-anchor="middle" font-size="28">🎀</text>
+    </g>
+
+    <!-- ══ FLOWER HEADS ══ (on top of stems, bloom delayed) -->
+
+    <!-- Outer L: stem top at (100,190), tilted left -->
+    <g transform="translate(100,190) rotate(-22)">
+      <g class="flower-head" style="animation-delay:2s">
+        <use href="#rose"/>
+      </g>
+    </g>
+
+    <!-- Inner L: stem top at (165,160), slight tilt -->
+    <g transform="translate(165,160) rotate(-10)">
+      <g class="flower-head" style="animation-delay:2.2s">
+        <use href="#rose"/>
+      </g>
+    </g>
+
+    <!-- Center: stem top at (230,120), straight -->
+    <g transform="translate(230,120) rotate(0)">
+      <g class="flower-head" style="animation-delay:2.4s">
+        <use href="#rose"/>
+      </g>
+    </g>
+
+    <!-- Inner R: stem top at (295,160) -->
+    <g transform="translate(295,160) rotate(10)">
+      <g class="flower-head" style="animation-delay:2.2s">
+        <use href="#rose"/>
+      </g>
+    </g>
+
+    <!-- Outer R: stem top at (360,190) -->
+    <g transform="translate(360,190) rotate(22)">
+      <g class="flower-head" style="animation-delay:2s">
+        <use href="#rose"/>
+      </g>
+    </g>
+
+  </svg>
+</div>
+
+<script>
+  // Generate twinkling stars
+  const starsContainer = document.getElementById('stars');
+  for (let i = 0; i < 55; i++) {
+    const s = document.createElement('div');
+    s.className = 'star';
+    s.textContent = i % 3 === 0 ? '✦' : '·';
+    s.style.cssText = `
+      left: ${Math.random() * 100}vw;
+      top:  ${Math.random() * 80}vh;
+      animation-delay: ${(Math.random() * 7).toFixed(2)}s;
+      font-size: ${(9 + Math.random() * 14).toFixed(1)}px;
+    `;
+    starsContainer.appendChild(s);
+  }
+</script>
+</body>
+</html>
